@@ -1,0 +1,618 @@
+openapi: 3.0.0
+info:
+  title: Admin User Management API
+  description: API for managing admin users in the system.
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+    description: Production server
+  - url: http://localhost:8080/v1
+    description: Local development server
+paths:
+  /admin/user/{query}:
+    get:
+      summary: Get all users
+      description: Retrieve a list of all users.
+      parameters:
+        - name: query
+          in: path
+          required: true
+          schema:
+            type: string
+            format: byte
+          description: Base64-encoded string
+      responses:
+        '200':
+          description: A list of all users.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+
+  /admin/users:
+    post:
+      summary: Create a new user
+      description: Create a new user account in the system.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '201':
+          description: User created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+  /admin/users/{id}:
+    get:
+      summary: Get user by ID
+      description: Retrieve a specific user by their ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the user.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Details of the user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found.
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+    put:
+      summary: Update user
+      description: Update an existing user's information.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the user to update.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInput'
+      responses:
+        '200':
+          description: User updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found.
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+    delete:
+      summary: Delete user
+      description: Delete a user by their ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the user to delete.
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: User deleted successfully.
+        '404':
+          description: User not found.
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+  /admin/houses:
+    get:
+      summary: Get all houses
+      description: Retrieve a list of all houses. Supports optional filtering via query parameters.
+      parameters:
+        - name: status
+          in: query
+          description: Filter houses by status (e.g., Active, Inactive)
+          required: false
+          schema:
+            type: string
+        - name: userId
+          in: query
+          description: Filter houses by the user's ID.
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A list of houses.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/House'
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+    post:
+      summary: Create a new house
+      description: Create a new house and link it to a user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HouseInput'
+      responses:
+        '201':
+          description: House created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/House'
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+  /admin/houses/{number}:
+    get:
+      summary: Get house by number
+      description: Retrieve a specific house by its number.
+      parameters:
+        - name: number
+          in: path
+          required: true
+          description: The house number to retrieve.
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Details of the house.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/House'
+        '404':
+          description: house not found.
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+    put:
+      summary: Update house information
+      description: Update an existing house's information.
+      parameters:
+        - name: number
+          in: path
+          required: true
+          description: The house number to update.
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HouseInput'
+      responses:
+        '200':
+          description: House updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/House'
+        '404':
+          description: House not found.
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+    delete:
+      summary: Delete house by number
+      description: Delete a house by its number.
+      parameters:
+        - name: number
+          in: path
+          required: true
+          description: The house number to delete.
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: House deleted successfully.
+        '404':
+          description: House not found.
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+  /admin/buildings:
+    get:
+      summary: Get all buildings
+      description: Retrieve a list of all buildings.
+      responses:
+        '200':
+          description: A list of buildings.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Building'
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+    post:
+      summary: Create a new building
+      description: Add a new building to the system.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuildingInput'
+      responses:
+        '201':
+          description: Building created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Building'
+        '400':
+          $ref: '#/components/responses/Generic400'
+        '401':
+          $ref: '#/components/responses/Generic401'
+        '403':
+          $ref: '#/components/responses/Generic403'
+        '500':
+          $ref: '#/components/responses/Generic500'
+        '503':
+          $ref: '#/components/responses/Generic503'
+        '504':
+          $ref: '#/components/responses/Generic504'
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: Unique identifier of the user.
+        name:
+          type: string
+          description: First name of the user.
+        surname:
+          type: string
+          description: Last name of the user.
+        email:
+          type: string
+          description: Email address of the user.
+        phoneNumber:
+          type: string
+          description: Phone number of the user.
+        balance:
+          type: number
+          format: decimal
+          description: Current balance of the user, reflecting available funds or credits.
+        role:
+          type: string
+          description: Role of the user (e.g., Regular, Admin).
+        userType:
+          type: string
+          description: Type of the user (e.g., Regular, Chief).
+        isActive:
+          type: boolean
+          description: Indicates whether the user account is active or deactivated.
+    UserInput:
+      type: object
+      required:
+        - name
+        - surname
+        - email
+        - phoneNumber
+      properties:
+        name:
+          type: string
+          description: First name of the user.
+        surname:
+          type: string
+          description: Last name of the user.
+        email:
+          type: string
+          description: Email address of the user.
+        phoneNumber:
+          type: string
+          description: Phone number of the user.
+        balance:
+          type: number
+          format: decimal
+          description: Balance for the user account.
+        role:
+          type: string
+          description: Role of the user (e.g., Regular, Admin).
+        userType:
+          type: string
+          description: Type of user (e.g., Regular, Chief).
+    House:
+      type: object
+      properties:
+        Number:
+          type: integer
+        Street:
+          type: string
+        City:
+          type: string
+        State:
+          type: string
+        Postal_Code:
+          type: string
+        Balance:
+          type: number
+          format: decimal
+        Ownership_date:
+          type: string
+          format: date
+        Status:
+          type: string
+        User_ID:
+          type: integer
+        Building_ID:
+          type: integer
+    HouseInput:
+      type: object
+      required:
+        - Street
+        - City
+        - State
+        - Postal_Code
+      properties:
+        Street:
+          type: string
+        City:
+          type: string
+        State:
+          type: string
+        Postal_Code:
+          type: string
+        Balance:
+          type: number
+          format: decimal
+        Ownership_date:
+          type: string
+          format: date
+        Status:
+          type: string
+        User_ID:
+          type: integer
+        Building_ID:
+          type: integer
+    Building:
+      type: object
+      properties:
+        UniqueID:
+          type: integer
+        Street:
+          type: string
+        City:
+          type: string
+        State:
+          type: string
+        Country:
+          type: string
+        Postal_Code:
+          type: string
+        Balance:
+          type: number
+          format: decimal
+    BuildingInput:
+      type: object
+      required:
+        - Street
+        - City
+        - State
+        - Postal_Code
+      properties:
+        Street:
+          type: string
+        City:
+          type: string
+        State:
+          type: string
+        Country:
+          type: string
+        Postal_Code:
+          type: string
+        Balance:
+          type: number
+          format: decimal
+    ErrorInfo:
+      type: object
+      required:
+        - status
+        - code
+        - message
+      properties:
+        status:
+          type: integer
+          description: HTTP response status code
+        code:
+          type: string
+          description: Code given to this error
+        message:
+          type: string
+          description: Detailed error description
+  responses:
+    Generic400:
+      description: Problem with the client request.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+    Generic401:
+      description: Unauthorized.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          examples:
+            GENERIC_401_UNAUTHENTICATED:
+              value:
+                status: 401
+                code: UNAUTHENTICATED
+                message: Request not authenticated due to missing, invalid, or expired credentials.
+    Generic403:
+      description: Permission denied.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          examples:
+            GENERIC_403_PERMISSION_DENIED:
+              value:
+                status: 403
+                code: PERMISSION_DENIED
+                message: Client does not have sufficient permissions to perform this action.
+    Generic500:
+      description: Internal server error.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          example:
+            status: 500
+            code: INTERNAL
+            message: Server error.
+    Generic503:
+      description: Service unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          example:
+            status: 503
+            code: UNAVAILABLE
+            message: Service unavailable.
+    Generic504:
+      description: Gateway timeout.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorInfo'
+          example:
+            status: 504
+            code: TIMEOUT
+            message: Request timeout exceeded. Try again later.

@@ -1,0 +1,26 @@
+server:
+  port: 8080
+spring:
+  task:
+    execution:
+      pool:
+        core-size: 10
+        max-size: 20
+        queue-capacity: 5
+        allow-core-thread-timeout: true
+  profiles:
+    active: local
+  application:
+    name: counion
+  mvc.throw-exception-if-no-handler-found: true
+  resources.add-mappings: false
+security:
+  nonSecurePath:
+    - /**
+    - /actuator/**
+    - /v3/api-docs
+    - /swagger-ui/**
+    - /swagger-resources/**
+    - /favicon.ico
+tracing:
+  b3Propagation: true
